@@ -4,3 +4,4 @@ INSERT OR IGNORE INTO users (id, unit_id, name, username, password_hash, role, a
 INSERT OR IGNORE INTO room_types (id, unit_id, name, base_price, overnight_price) VALUES (1,1,'Padrão',25,70),(2,1,'Luxo',60,150);
 INSERT OR IGNORE INTO rooms (id, unit_id, room_type_id, number, name, status, active) VALUES (1,1,1,'101','Quarto 101','available',1),(2,1,2,'102','Quarto 102','available',1);
 INSERT OR IGNORE INTO payment_methods (id, unit_id, name, type, active) VALUES (1,1,'Dinheiro','cash',1),(2,1,'Pix','pix',1),(3,1,'Cartão','card',1);
+INSERT OR IGNORE INTO maids (id, unit_id, name, active) VALUES (1,1,'Camareira Exemplo',1);

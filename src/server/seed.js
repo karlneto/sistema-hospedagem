@@ -114,6 +114,14 @@ for (const p of products) {
   }
 }
 
+// ── Camareira de exemplo (abrir caixa exige uma) ─────────────
+const maidExists = queryOne("SELECT id FROM maids WHERE name = 'Camareira Exemplo'");
+if (!maidExists) {
+  execute("INSERT INTO maids (name, active, created_at, updated_at) VALUES (?,?,?,?)",
+    ["Camareira Exemplo", 1, now(), now()]);
+  console.log("  ✅  Camareira: Camareira Exemplo");
+}
+
 // ── Configurações ────────────────────────────────────────────
 const settings = [
   ["nome_estabelecimento", "Pousada Exemplo", "text", "Nome do estabelecimento"],
