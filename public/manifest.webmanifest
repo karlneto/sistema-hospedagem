@@ -1,0 +1,86 @@
+{
+  "id": "sistema-hospedagem-pwa",
+  "name": "Sistema de Hospedagem",
+  "short_name": "Hospedagem",
+  "description": "Sistema Completo de Gestão de Motel Offline-First com Sincronização em Nuvem",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f2f5",
+  "theme_color": "#2563eb",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Recepção Unidade 1",
+      "short_name": "Unidade 1",
+      "url": "/unidade1",
+      "description": "Acesso direto à recepção do Unidade Exemplo 1",
+      "icons": [
+        {
+          "src": "/icon-192.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Recepção Unidade 2",
+      "short_name": "Unidade 2",
+      "url": "/unidade2",
+      "description": "Acesso direto à recepção do Unidade Exemplo 2",
+      "icons": [
+        {
+          "src": "/icon-192.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Recepção Unidade 3",
+      "short_name": "Unidade 3",
+      "url": "/unidade3",
+      "description": "Acesso direto à recepção do Unidade Exemplo 3",
+      "icons": [
+        {
+          "src": "/icon-192.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Administração Geral",
+      "short_name": "Admin",
+      "url": "/admin",
+      "description": "Torre de controle e relatórios consolidados",
+      "icons": [
+        {
+          "src": "/icon-192.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

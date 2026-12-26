@@ -1,0 +1,28 @@
+{
+  "name": "sistema-hospedagem",
+  "version": "2.0.0",
+  "description": "Sistema de gestão de hospedagem multi-unidade, offline-first (React + Vite + Cloudflare Workers/D1 + versão local Bun/SQLite)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "deploy": "vite build && wrangler deploy",
+    "start:legacy": "bun src/server/index.js",
+    "migrate": "bun src/server/migrate.js",
+    "seed": "bun src/server/seed.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}

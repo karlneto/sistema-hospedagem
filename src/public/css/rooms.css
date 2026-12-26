@@ -1,0 +1,244 @@
+/* rooms.css — Dashboard de quartos (Recepção) e Modal */
+
+/* ── Container e Grid ────────────────────────────────────────── */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+@media (min-width: 1400px) {
+  .rooms-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+/* ── Room Card (Impacto Visual e Centralização Total) ────────────────── */
+.room-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  padding: 1.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid var(--color-border);
+  border-left-width: 10px;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 220px; /* Mais alto */
+  position: relative;
+  overflow: hidden;
+}
+.room-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  border-color: var(--color-primary-light);
+}
+.room-card:active { transform: translateY(0) scale(1); }
+
+/* Indicador de Tipo de Quarto (Cores sutis na borda superior) */
+.room-card.type-0 { border-top: 4px solid #cbd5e1; }
+.room-card.type-1 { border-top: 4px solid #60a5fa; }
+.room-card.type-2 { border-top: 4px solid #a78bfa; }
+
+/* Status: Disponível */
+.room-card.status-available {
+  border-left-color: var(--status-available);
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+}
+.room-card.status-available .card-number { color: var(--color-text); }
+.room-card.status-available .card-status-label { 
+  color: var(--status-available); 
+  font-weight: 800; 
+  font-size: 1.1rem; 
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  letter-spacing: 0.05em;
+}
+.room-card.status-available .card-hint { 
+  color: var(--color-text-muted); 
+  font-size: 0.85rem; 
+  margin-top: 1.5rem;
+  background: rgba(0,0,0,0.04);
+  padding: 0.2rem 0.8rem;
+  border-radius: 99px;
+}
+
+/* Status: Ocupado */
+.room-card.status-occupied {
+  border-left-color: var(--status-occupied);
+  background: #fff;
+}
+.room-card.status-occupied .card-number { color: var(--status-occupied); margin-bottom: 0.25rem; }
+.room-card.status-occupied .card-status-label { 
+  color: var(--status-occupied); 
+  font-weight: 800; 
+  font-size: 0.9rem; 
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* Status: Outros */
+.room-card.status-cleaning { border-left-color: var(--status-cleaning); }
+.room-card.status-maintenance { border-left-color: var(--status-maintenance); opacity: 0.8; cursor: not-allowed; }
+.room-card.status-cleaning .card-status-label { color: var(--status-cleaning); font-weight: 800; font-size: 1.1rem; }
+.room-card.status-maintenance .card-status-label { color: var(--status-maintenance); font-weight: 800; font-size: 1.1rem; }
+
+/* Card Internals */
+.card-number {
+  font-size: 4rem; /* GIGANTE */
+  font-weight: 900;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.card-entry {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+.card-timer {
+  font-size: 1.75rem; /* Maior */
+  font-weight: 800;
+  margin-top: 0.75rem;
+  padding: 0.4rem 1rem;
+  background: #1e293b; /* Fundo escuro para contraste */
+  color: #fff;
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.card-value {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--color-primary);
+  margin-top: 0.75rem;
+}
+
+/* Indicadores Compactos (Emojis) */
+.card-indicators {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 1.1rem;
+}
+.ci { opacity: 0.9; }
+
+/* ── Filtros (Toolbar) ───────────────────────────────────────── */
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  min-height: 32px;
+}
+.filter-btn.active {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+/* ── Modal Detalhe de Quarto (Recepção) ──────────────────────── */
+.room-detail-modal {
+  max-width: 900px; /* Mais largo para 3 colunas */
+  padding: 0;
+  overflow: hidden;
+}
+
+.room-detail-topbar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.room-detail-num { font-size: 1.5rem; font-weight: 700; color: var(--status-occupied); margin-right: 1rem; }
+.room-detail-entry { font-size: 0.9rem; color: var(--color-text-muted); margin-right: 1rem; }
+.room-detail-timer { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.room-detail-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--color-bg);
+}
+
+.detail-col {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-section-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+}
+.detail-row span { color: var(--color-text-muted); }
+
+.detail-divider {
+  border: none;
+  border-top: 1px dashed var(--color-border);
+  margin: 0.75rem 0;
+}
+
+.total-row { font-size: 1.1rem; }
+.total-big { font-size: 1.5rem; color: var(--color-primary-dark); }
+.restante-row { font-size: 1rem; }
+.restante-row strong { color: var(--color-danger); font-size: 1.2rem; }
+
+.detail-product {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--color-gray-light);
+}
+.detail-product:last-child { border-bottom: none; }
+
+.detail-actions-col {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.detail-actions-col button {
+  margin-bottom: 0.75rem;
+}
+
+/* Responsividade do Modal */
+@media (max-width: 800px) {
+  .room-detail-body { grid-template-columns: 1fr; gap: 1rem; }
+  .room-detail-topbar { flex-wrap: wrap; gap: 0.5rem; }
+}
